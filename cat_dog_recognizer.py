@@ -14,7 +14,7 @@ def create_and_compile_model(trained_model_weigths):
 
     print('Data augmentation')
 
-    rotation_factor = 0.1
+    rotation_factor = 0.2
     zoom_factor = 0.2 
 
     data_augmentation = tf.keras.Sequential([
@@ -24,7 +24,7 @@ def create_and_compile_model(trained_model_weigths):
         # Randomly zoom in or out by up to 10%
         tf.keras.layers.RandomZoom(zoom_factor, fill_mode='nearest'),
         # Randomly shift the image's width by up to 10%
-        tf.keras.layers.RandomTranslation(height_factor=0, width_factor=0.1, fill_mode='nearest'),
+        tf.keras.layers.RandomTranslation(height_factor=0.1, width_factor=0.1, fill_mode='nearest'),
         tf.keras.layers.RandomFlip('horizontal'),
     ])
 
